@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area Riservata - Vetrina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --bg: #f7f5f0; --white: #ffffff; --ink: #111110; --mid: #777770; --border: #e2dfd8; --accent: #111110; }
+        body { font-family: 'Jost', sans-serif; background: var(--bg); color: var(--ink); padding: 40px; display: flex; justify-content: center; min-height: 100vh; }
+        
+        .container { width: 100%; max-width: 500px; background: var(--white); padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; margin-bottom: 24px; text-align: center; }
+        
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mid); }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 15px; outline: none; transition: border-color 0.2s; }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+        
+        button { width: 100%; padding: 14px; background: var(--accent); color: var(--white); border: none; border-radius: 6px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-transform: uppercase; letter-spacing: 0.1em; transition: opacity 0.2s; margin-top: 10px; }
+        button:hover { opacity: 0.9; }
+        
+        #login-view, #dashboard-view { display: none; }
+        .active { display: block !important; }
+
+        .header-dash { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .logout-btn { background: transparent; color: var(--mid); border: 1px solid var(--border); width: auto; padding: 6px 16px; font-size: 11px; margin-top: 0; }
+        .logout-btn:hover { background: var(--bg); color: var(--ink); }
+
+        .success-msg { color: #1dba6c; font-size: 14px; text-align: center; margin-bottom: 15px; display: none; }
+        .error-msg { color: #c07070; font-size: 14px; text-align: center; margin-bottom: 15px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="login-view">
+        <h1>Area Riservata</h1>
+        <div class="error-msg" id="login-error"></div>
+        <form id="login-form">
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit">Accedi</button>
+        </form>
+    </div>
+
+    <div class="container" id="dashboard-view">
+        <div class="header-dash">
+            <h1 style="margin:0; font-size:24px;">Nuovo Prodotto</h1>
+            <button class="logout-btn" onclick="logout()">Esci</button>
+        </div>
+        
+        <div class="success-msg" id="upload-success">Prodotto aggiunto con successo!</div>
+        <div class="error-msg" id="upload-error"></div>
+
+        <form id="product-form">
+            <div class="form-group">
+                <label>Nome Prodotto</label>
+                <input type="text" id="p-name" required placeholder="Es. Cappello Cowboy">
+            </div>
+            <div class="form-group">
+                <label>Categoria</label>
+                <input type="text" id="p-cat" required placeholder="Es. Headwear">
+            </div>
+            <div class="form-group">
+                <label>Stato</label>
+                <select id="p-status">
+                    <option value="avail">Disponibile</option>
+                    <option value="rsvd">Riservata</option>
+                    <option value="sold">Venduta</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Descrizione</label>
+                <textarea id="p-desc" rows="4" required placeholder="Descrizione dettagliata..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Specifiche JSON (Opzionale)</label>
+                <textarea id="p-specs" rows="3" placeholder='[["Materiale","Feltro"],["Taglia","Unica"]]'></textarea>
+            </div>
+            <div class="form-group">
+                <label>Tags (Separati da virgola)</label>
+                <input type="text" id="p-tags" placeholder="Es. Taglia unica, Nuovo, Feltro">
+            </div>
+            <div class="form-group">
+                <label>Immagine</label>
+                <input type="file" id="p-image" accept="image/*" required>
+            </div>
+            <button type="submit" id="submit-btn">Aggiungi Prodotto</button>
+        </form>
+    </div>
+
+    <script>
+        // Check Auth Status
+        async function checkAuth() {
+            try {
+                const res = await fetch('/api/check-auth');
+                const data = await res.json();
+                if (data.isAuthenticated) {
+                    document.getElementById('login-view').classList.remove('active');
+                    document.getElementById('dashboard-view').classList.add('active');
+                } else {
+                    document.getElementById('dashboard-view').classList.remove('active');
+                    document.getElementById('login-view').classList.add('active');
+                }
+            } catch(e) {
+                document.getElementById('login-view').classList.add('active');
+            }
+        }
+
+        // Handle Login
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password })
+            });
+            const data = await res.json();
+            if (data.success) {
+                checkAuth();
+            } else {
+                const err = document.getElementById('login-error');
+                err.textContent = data.message || 'Errore di accesso';
+                err.style.display = 'block';
+            }
+        });
+
+        // Handle Logout
+        async function logout() {
+            await fetch('/api/logout', { method: 'POST' });
+            checkAuth();
+        }
+
+        // Handle Product Upload
+        document.getElementById('product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            btn.textContent = 'Caricamento...';
+            btn.disabled = true;
+
+            const formData = new FormData();
+            formData.append('name', document.getElementById('p-name').value);
+            formData.append('category', document.getElementById('p-cat').value);
+            formData.append('status', document.getElementById('p-status').value);
+            formData.append('desc', document.getElementById('p-desc').value);
+            formData.append('specs', document.getElementById('p-specs').value || "[]");
+            formData.append('tags', document.getElementById('p-tags').value);
+            formData.append('image', document.getElementById('p-image').files[0]);
+
+            try {
+                const res = await fetch('/api/products', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    document.getElementById('upload-success').style.display = 'block';
+                    document.getElementById('upload-error').style.display = 'none';
+                    document.getElementById('product-form').reset();
+                    setTimeout(() => { document.getElementById('upload-success').style.display = 'none'; }, 3000);
+                } else {
+                    throw new Error(data.error || 'Errore sconosciuto');
+                }
+            } catch(err) {
+                document.getElementById('upload-error').textContent = err.message;
+                document.getElementById('upload-error').style.display = 'block';
+                document.getElementById('upload-success').style.display = 'none';
+            } finally {
+                btn.textContent = 'Aggiungi Prodotto';
+                btn.disabled = false;
+            }
+        });
+
+        checkAuth();
+    </script>
+</body>
+</html>

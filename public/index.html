@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetrina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #f7f5f0;
+            --white: #ffffff;
+            --ink: #111110;
+            --mid: #777770;
+            --light: #bbb;
+            --border: #e2dfd8;
+            --green: #1dba6c;
+            --green-bg: #edfaf3;
+            --amber: #e8a020;
+            --amber-bg: #fdf6e8;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            background: var(--bg);
+            color: var(--ink);
+        }
+
+        /* ════════════════
+           INDEX
+        ════════════════ */
+        #index-page {
+            height: 100vh;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        #index-page::-webkit-scrollbar { display: none; }
+
+        .index-wrap {
+            padding: 0;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .thumb {
+            aspect-ratio: 2/3;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--white);
+            opacity: 0;
+            animation: fadeUp .45s ease forwards;
+        }
+
+        .thumb:nth-child(1){animation-delay:.08s}
+        .thumb:nth-child(2){animation-delay:.14s}
+        .thumb:nth-child(3){animation-delay:.20s}
+        .thumb:nth-child(4){animation-delay:.26s}
+        .thumb:nth-child(5){animation-delay:.32s}
+        .thumb:nth-child(6){animation-delay:.38s}
+
+        .thumb-bg {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform .55s cubic-bezier(.22,.61,.36,1);
+        }
+
+        .thumb:hover .thumb-bg { transform: scale(1.05); }
+
+        /* Status badge */
+        .thumb-status {
+            position: absolute;
+            top: 10px; left: 10px;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 2px;
+        }
+
+        .s-avail { background: var(--green);  color: #fff; }
+        .s-sold  { background: rgba(0,0,0,.4); color: #fff; }
+        .s-rsvd  { background: var(--amber);  color: #fff; }
+
+        /* Hover overlay */
+        .thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(17,17,16,.4);
+            opacity: 0;
+            transition: opacity .3s;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .thumb:hover .thumb-overlay { opacity: 1; }
+
+        .thumb-label {
+            padding: 0 16px 16px;
+            width: 100%;
+        }
+
+        .thumb-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 17px;
+            font-weight: 400;
+            color: #fff;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+        }
+
+        .thumb-cat {
+            font-size: 9.5px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.5);
+            margin-top: 3px;
+        }
+
+
+        /* ════════════════
+           BACK BUTTON
+        ════════════════ */
+        .back-btn {
+            position: fixed;
+            top: 22px; left: 22px;
+            z-index: 300;
+            width: 44px; height: 44px;
+            background: rgba(247,245,240,.92);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,.08);
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(.9);
+            transition: opacity .3s, transform .3s, box-shadow .2s;
+            color: var(--ink);
+        }
+
+        .back-btn.visible { opacity: 1; pointer-events: all; transform: scale(1); }
+        .back-btn:hover { box-shadow: 0 6px 24px rgba(0,0,0,.14); background: var(--white); }
+
+
+        /* ════════════════
+           DETAIL PAGE
+        ════════════════ */
+        #detail-page {
+            position: fixed; inset: 0;
+            background: var(--bg);
+            overflow-y: auto;
+            scrollbar-width: none;
+            transform: translateX(100%);
+            transition: transform .45s cubic-bezier(.22,.61,.36,1);
+            z-index: 100;
+        }
+
+        #detail-page::-webkit-scrollbar { display: none; }
+        #detail-page.open { transform: translateX(0); }
+
+        /* HERO — full viewport, centered illustration */
+        .d-hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .d-hero-illus {
+            animation: floatUp .7s cubic-bezier(.22,.61,.36,1) both;
+            flex-shrink: 0;
+        }
+
+        @keyframes floatUp {
+            from { opacity:0; transform: translateY(28px) scale(.96); }
+            to   { opacity:1; transform: translateY(0) scale(1); }
+        }
+
+        .d-hero-bottom {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 0 32px 48px;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeUp .65s .15s ease both;
+            text-align: center;
+        }
+
+        .d-hero-eyebrow {
+            font-size: 9px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--light);
+            margin-bottom: 10px;
+        }
+
+        .d-hero-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(42px, 9vw, 72px);
+            font-weight: 300;
+            letter-spacing: 0.03em;
+            line-height: 1.0;
+            color: var(--ink);
+        }
+
+        .d-hero-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 20px;
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 10.5px;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .hs-avail { background: var(--green-bg); color: var(--green); }
+        .hs-sold  { background: #f0f0ee; color: var(--mid); }
+        .hs-rsvd  { background: var(--amber-bg); color: var(--amber); }
+
+        .hs-dot { width: 7px; height: 7px; border-radius: 50%; }
+        .hs-avail .hs-dot { background: var(--green); }
+        .hs-sold  .hs-dot { background: var(--light); }
+        .hs-rsvd  .hs-dot { background: var(--amber); }
+
+        /* Scroll hint */
+        .d-scroll-hint {
+            position: absolute;
+            bottom: 22px; right: 28px;
+            display: flex; align-items: center; gap: 8px;
+            animation: fadeUp .65s .3s ease both;
+        }
+
+        .d-scroll-hint span {
+            font-size: 8.5px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--light);
+        }
+
+        .d-scroll-line {
+            width: 28px; height: 1px;
+            background: linear-gradient(to right, var(--light), transparent);
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulse { 0%,100%{opacity:.3}50%{opacity:1} }
+
+        /* CONTENT */
+        .d-content {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 28px 100px;
+        }
+
+        /* Full-bleed image band */
+        .d-band {
+            width: calc(100% + 56px);
+            margin-left: -28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 72px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Text sections */
+        .d-section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .d-section:last-child { border-bottom: none; }
+
+        .d-eyebrow {
+            font-size: 8.5px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--light);
+            margin-bottom: 18px;
+        }
+
+        .d-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(30px, 6vw, 46px);
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: 0.02em;
+            color: var(--ink);
+            margin-bottom: 24px;
+        }
+
+        .d-heading em {
+            font-style: italic;
+            color: var(--mid);
+        }
+
+        .d-body {
+            font-size: 14.5px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--mid);
+        }
+
+        .d-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 28px;
+        }
+
+        .d-tag {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: var(--mid);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 5px 14px;
+            background: var(--white);
+        }
+
+        /* Specs */
+        .d-specs { width: 100%; border-collapse: collapse; margin-top: 8px; }
+
+        .d-specs tr { border-bottom: 1px solid var(--border); }
+        .d-specs tr:last-child { border-bottom: none; }
+
+        .d-specs td {
+            padding: 15px 0;
+            font-size: 13.5px;
+            font-weight: 300;
+            line-height: 1.5;
+            vertical-align: top;
+        }
+
+        .d-specs td:first-child {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+            width: 36%;
+            padding-right: 20px;
+        }
+
+        .d-specs td:last-child { color: var(--mid); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══ INDEX ══ -->
+<div id="index-page">
+    <div class="index-wrap">
+        <div class="grid" id="grid"></div>
+    </div>
+</div>
+
+<!-- BACK -->
+<button class="back-btn" id="back-btn" onclick="closeDetail()" aria-label="Indietro">
+    <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path d="M19 12H5M5 12l7 7M5 12l7-7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</button>
+
+<!-- DETAIL -->
+<div id="detail-page"><div id="detail-inner"></div></div>
+
+<script>
+let items = [];
+
+const sCfg = {
+    avail: { cls:'s-avail', hCls:'hs-avail' },
+    sold:  { cls:'s-sold',  hCls:'hs-sold'  },
+    rsvd:  { cls:'s-rsvd',  hCls:'hs-rsvd'  },
+};
+
+// Build grid
+const grid = document.getElementById('grid');
+
+async function loadProducts() {
+    try {
+        const res = await fetch('/api/products');
+        items = await res.json();
+        renderGrid();
+    } catch(e) {
+        console.error("Errore nel caricamento prodotti:", e);
+    }
+}
+
+function renderGrid() {
+    grid.innerHTML = '';
+    items.forEach((item, i) => {
+        const sc = sCfg[item.status] || sCfg['avail'];
+        const el = document.createElement('div');
+        el.className = 'thumb';
+        
+        let visualHtml = item.imageUrl 
+            ? `<img src="${item.imageUrl}" style="width:100%; height:100%; object-fit:cover;">`
+            : item.thumbSvg || '';
+
+        el.innerHTML = `
+            <div class="thumb-bg" style="background:${item.bg}">${visualHtml}</div>
+            <span class="thumb-status ${sc.cls}">${item.statusLabel}</span>
+            <div class="thumb-overlay">
+                <div class="thumb-label">
+                    <p class="thumb-name">${item.name}</p>
+                    <p class="thumb-cat">${item.category}</p>
+                </div>
+            </div>
+        `;
+        el.addEventListener('click', () => openDetail(i));
+        grid.appendChild(el);
+    });
+}
+
+loadProducts();
+
+function openDetail(i) {
+    const item = items[i];
+    const sc = sCfg[item.status] || sCfg['avail'];
+
+    let heroVisual = item.imageUrl 
+        ? `<img src="${item.imageUrl}" style="width:100%; max-width:300px; height:auto; border-radius:12px;">` 
+        : item.heroSvg || '';
+        
+    let bandVisual = item.imageUrl 
+        ? `<img src="${item.imageUrl}" style="width:100%; max-width:580px; height:auto; border-radius:18px; object-fit:cover;">` 
+        : item.bigSvg || '';
+
+    let specsHtml = (item.specs && item.specs.length > 0) 
+        ? item.specs.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('') 
+        : '';
+        
+    let tagsHtml = (item.tags && item.tags.length > 0)
+        ? item.tags.map(t=>`<span class="d-tag">${t}</span>`).join('')
+        : '';
+
+    document.getElementById('detail-inner').innerHTML = `
+        <div class="d-hero" style="background:${item.bg}">
+            <div class="d-hero-illus">${heroVisual}</div>
+            <div class="d-hero-bottom">
+                <p class="d-hero-eyebrow">${item.category}</p>
+                <h1 class="d-hero-name">${item.name}</h1>
+                <div style="display:flex;justify-content:center">
+                    <span class="d-hero-status ${sc.hCls}">
+                        <span class="hs-dot"></span>
+                        ${item.statusLabel}
+                    </span>
+                </div>
+            </div>
+            <div class="d-scroll-hint">
+                <div class="d-scroll-line"></div>
+                <span>Scorri</span>
+            </div>
+        </div>
+
+        <div class="d-content">
+            <div class="d-band" style="background:${item.accentBg}">${bandVisual}</div>
+
+            <div class="d-section">
+                <p class="d-eyebrow">Descrizione</p>
+                <h2 class="d-heading">Un articolo<br><em>selezionato</em></h2>
+                <p class="d-body">${item.desc}</p>
+                <div class="d-tags">${tagsHtml}</div>
+            </div>
+
+            <div class="d-section">
+                <p class="d-eyebrow">Specifiche</p>
+                <h2 class="d-heading">Tutto<br><em>quello che</em><br>c'è da sapere</h2>
+                <table class="d-specs">
+                    ${specsHtml}
+                </table>
+            </div>
+        </div>
+    `;
+
+    const dp = document.getElementById('detail-page');
+    dp.scrollTop = 0;
+    dp.classList.add('open');
+    document.getElementById('back-btn').classList.add('visible');
+}
+
+function closeDetail() {
+    document.getElementById('detail-page').classList.remove('open');
+    document.getElementById('back-btn').classList.remove('visible');
+}
+</script>
+</body>
+</html>
