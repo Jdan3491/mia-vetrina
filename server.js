@@ -3,10 +3,11 @@ const session = require('express-session');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const { exec } = require('child_process');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123'; // Cambia questa password in produzione
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '1'; // Cambia questa password in produzione
 
 // Configurazione base
 app.use(express.json());
@@ -49,8 +50,8 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage: storage });
 
-// Database Json semplice
-const productsFile = path.join(__dirname, 'products.json');
+// Database Json semplice nel public, così diventa statico e funziona su CDN/GitHub
+const productsFile = path.join(__dirname, 'public', 'products.json');
 const getProducts = () => {
     if (!fs.existsSync(productsFile)) return [];
     const data = fs.readFileSync(productsFile, 'utf8');
@@ -89,7 +90,7 @@ app.get('/api/products', (req, res) => {
     res.json(getProducts());
 });
 
-app.post('/api/products', requireAuth, upload.single('image'), (req, res) => {
+app.post('/api/products', requireAuth, upload.array('images', 10), (req, res) => {
     const products = getProducts();
     
     // Parsing dei dati inviati dal form
@@ -105,7 +106,8 @@ app.post('/api/products', requireAuth, upload.single('image'), (req, res) => {
         specs: JSON.parse(req.body.specs || "[]"), // Aspettiamo un array JSON di specifiche
         tags: (req.body.tags || "").split(",").map(t => t.trim()).filter(Boolean),
         // Se c'è un'immagine, usiamo la sua URL (es. /uploads/nome.jpg). Altrimenti, stringa vuota o SVG di default
-        imageUrl: req.file ? `/uploads/${req.file.filename}` : null
+        imageUrl: (req.files && req.files.length > 0) ? `/uploads/${req.files[0].filename}` : null,
+        imageUrls: req.files ? req.files.map(f => `/uploads/${f.filename}`) : []
     };
 
     // Aggiungi in cima alla lista
@@ -120,6 +122,17 @@ app.delete('/api/products/:id', requireAuth, (req, res) => {
     products = products.filter(p => p.id !== req.params.id);
     saveProducts(products);
     res.json({ success: true });
+});
+
+app.post('/api/sync', requireAuth, (req, res) => {
+    // Esecuzione comandi Git per Github/Netlify hosting
+    exec('git add public/ && git commit -m "Auto-update via Admin" && git push', (error, stdout, stderr) => {
+        if (error) {
+            console.error(`Git error: ${error.message}`);
+            return res.status(500).json({ success: false, message: error.message });
+        }
+        res.json({ success: true, stdout, stderr });
+    });
 });
 
 app.listen(PORT, () => {
