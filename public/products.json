@@ -1,0 +1,237 @@
+[
+  {
+    "id": "1774006884520",
+    "name": "sdgwe",
+    "category": "segwea",
+    "status": "avail",
+    "statusLabel": "Disponibile",
+    "bg": "linear-gradient(155deg,#f5efe4,#e6d8c0)",
+    "accentBg": "rgba(196,160,96,.06)",
+    "desc": "gh",
+    "specs": [],
+    "tags": [
+      "Nuovo"
+    ],
+    "imageUrl": "/uploads/img-1774006884450-407430776.png",
+    "imageUrls": [
+      "/uploads/img-1774006884450-407430776.png",
+      "/uploads/img-1774006884491-766279655.jpeg"
+    ]
+  },
+  {
+    "id": "1",
+    "name": "Cappello Cowboy",
+    "category": "Headwear",
+    "status": "avail",
+    "statusLabel": "Disponibile",
+    "bg": "linear-gradient(155deg,#f5efe4,#e6d8c0)",
+    "accentBg": "rgba(196,160,96,.06)",
+    "desc": "Cappello cowboy in feltro pregiato, taglia unica regolabile. Praticamente mai indossato, in perfetto stato. Acquistato da un rivenditore specializzato.",
+    "specs": [
+      [
+        "Materiale",
+        "Feltro 100%"
+      ],
+      [
+        "Taglia",
+        "Unica, regolabile"
+      ],
+      [
+        "Colore",
+        "Sabbia naturale"
+      ],
+      [
+        "Condizioni",
+        "Ottime — usato 1×"
+      ]
+    ],
+    "tags": [
+      "Taglia unica",
+      "Feltro",
+      "Quasi nuovo"
+    ],
+    "thumbSvg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" width=\"76\"><ellipse cx=\"50\" cy=\"38\" rx=\"28\" ry=\"11\" stroke=\"#b09050\" stroke-width=\"1.1\"/><path d=\"M22 38 Q18 62 26 72 Q50 84 74 72 Q82 62 78 38\" stroke=\"#b09050\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M28 70 Q50 82 72 70\" stroke=\"#c8a868\" stroke-width=\"0.6\" stroke-dasharray=\"4 3\" opacity=\".6\"/><ellipse cx=\"50\" cy=\"38\" rx=\"9\" ry=\"4\" fill=\"#f5efe4\" stroke=\"#b09050\" stroke-width=\"0.9\"/></svg>",
+    "heroSvg": "<svg viewBox=\"0 0 280 240\" fill=\"none\" width=\"300\"><ellipse cx=\"140\" cy=\"84\" rx=\"78\" ry=\"30\" stroke=\"#b09050\" stroke-width=\"1.1\"/><path d=\"M62 84 Q50 152 70 174 Q140 202 210 174 Q230 152 218 84\" stroke=\"#b09050\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M76 170 Q140 196 204 170\" stroke=\"#c8a868\" stroke-width=\"0.7\" stroke-dasharray=\"6 4\" opacity=\".5\"/><ellipse cx=\"140\" cy=\"84\" rx=\"25\" ry=\"11\" fill=\"#f5efe4\" stroke=\"#b09050\" stroke-width=\"1\"/></svg>",
+    "bigSvg": "<svg viewBox=\"0 0 580 300\" fill=\"none\" width=\"100%\"><ellipse cx=\"290\" cy=\"90\" rx=\"160\" ry=\"56\" stroke=\"#b09050\" stroke-width=\"0.8\" opacity=\".25\"/><path d=\"M130 90 Q104 228 140 262 Q290 314 440 262 Q476 228 450 90\" stroke=\"#b09050\" stroke-width=\"0.8\" fill=\"none\" opacity=\".25\"/><ellipse cx=\"290\" cy=\"90\" rx=\"50\" ry=\"22\" fill=\"#f5efe4\" stroke=\"#b09050\" stroke-width=\"0.7\" opacity=\".4\"/></svg>"
+  },
+  {
+    "id": "2",
+    "name": "T-Shirt Cerchi",
+    "category": "Abbigliamento",
+    "status": "avail",
+    "statusLabel": "Disponibile",
+    "bg": "linear-gradient(155deg,#e8f0f8,#d0e2f4)",
+    "accentBg": "rgba(74,144,224,.05)",
+    "desc": "T-shirt con stampa cerchi concentrici. Cotone 100% pesante, taglio regular. Lavata delicatamente, nessun difetto.",
+    "specs": [
+      [
+        "Taglia",
+        "M"
+      ],
+      [
+        "Materiale",
+        "Cotone 100%, 200g/m²"
+      ],
+      [
+        "Colore",
+        "Bianco / stampa blu"
+      ],
+      [
+        "Condizioni",
+        "Buone — lavata poche volte"
+      ]
+    ],
+    "tags": [
+      "Taglia M",
+      "Cotone",
+      "Unisex"
+    ],
+    "thumbSvg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" width=\"76\"><rect x=\"26\" y=\"18\" width=\"48\" height=\"62\" rx=\"3\" stroke=\"#4a80c0\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M26 18 Q50 10 74 18\" stroke=\"#4a80c0\" stroke-width=\"1.1\" fill=\"none\"/><circle cx=\"50\" cy=\"50\" r=\"13\" stroke=\"#4a80c0\" stroke-width=\"1\" fill=\"none\"/><circle cx=\"50\" cy=\"50\" r=\"6\" stroke=\"#7aaad8\" stroke-width=\"0.7\" opacity=\".6\" fill=\"none\"/></svg>",
+    "heroSvg": "<svg viewBox=\"0 0 280 240\" fill=\"none\" width=\"280\"><rect x=\"60\" y=\"32\" width=\"160\" height=\"176\" rx=\"5\" stroke=\"#4a80c0\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M60 32 Q140 14 220 32\" stroke=\"#4a80c0\" stroke-width=\"1.1\" fill=\"none\"/><circle cx=\"140\" cy=\"122\" r=\"38\" stroke=\"#4a80c0\" stroke-width=\"1\" fill=\"none\"/><circle cx=\"140\" cy=\"122\" r=\"18\" stroke=\"#7aaad8\" stroke-width=\"0.8\" opacity=\".5\" fill=\"none\"/><circle cx=\"140\" cy=\"122\" r=\"5\" fill=\"#7aaad8\" opacity=\".35\"/></svg>",
+    "bigSvg": "<svg viewBox=\"0 0 580 300\" fill=\"none\" width=\"100%\"><rect x=\"140\" y=\"30\" width=\"300\" height=\"240\" rx=\"6\" stroke=\"#4a80c0\" stroke-width=\"0.8\" opacity=\".2\" fill=\"none\"/><circle cx=\"290\" cy=\"150\" r=\"80\" stroke=\"#4a80c0\" stroke-width=\"0.8\" opacity=\".2\" fill=\"none\"/><circle cx=\"290\" cy=\"150\" r=\"40\" stroke=\"#7aaad8\" stroke-width=\"0.6\" opacity=\".15\" fill=\"none\"/><circle cx=\"290\" cy=\"150\" r=\"12\" fill=\"#7aaad8\" opacity=\".08\"/></svg>"
+  },
+  {
+    "id": "3",
+    "name": "Borsa Tote",
+    "category": "Accessori",
+    "status": "sold",
+    "statusLabel": "Venduta",
+    "bg": "linear-gradient(155deg,#eaf5ec,#d4ecda)",
+    "accentBg": "rgba(90,154,106,.05)",
+    "desc": "Borsa tote in canvas resistente. Capiente e versatile. Già venduta — segnata per completezza della vetrina.",
+    "specs": [
+      [
+        "Materiale",
+        "Canvas cotone"
+      ],
+      [
+        "Dimensioni",
+        "40 × 38 cm"
+      ],
+      [
+        "Manici",
+        "Cotone rinforzato"
+      ],
+      [
+        "Condizioni",
+        "Ottime"
+      ]
+    ],
+    "tags": [
+      "Canvas",
+      "40×38 cm",
+      "Venduta"
+    ],
+    "thumbSvg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" width=\"76\"><rect x=\"20\" y=\"44\" width=\"60\" height=\"42\" rx=\"3\" stroke=\"#5a9a6a\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M30 44 L30 28 Q50 18 70 28 L70 44\" stroke=\"#5a9a6a\" stroke-width=\"1.1\" fill=\"none\"/><rect x=\"36\" y=\"57\" width=\"28\" height=\"17\" rx=\"2\" stroke=\"#7ab88a\" stroke-width=\"0.8\" opacity=\".5\" fill=\"none\"/></svg>",
+    "heroSvg": "<svg viewBox=\"0 0 280 240\" fill=\"none\" width=\"280\"><rect x=\"40\" y=\"100\" width=\"200\" height=\"118\" rx=\"4\" stroke=\"#5a9a6a\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M66 100 L66 62 Q140 34 214 62 L214 100\" stroke=\"#5a9a6a\" stroke-width=\"1.1\" fill=\"none\"/><rect x=\"90\" y=\"132\" width=\"100\" height=\"54\" rx=\"3\" stroke=\"#7ab88a\" stroke-width=\"0.8\" opacity=\".5\" fill=\"none\"/><rect x=\"106\" y=\"148\" width=\"68\" height=\"14\" rx=\"2\" fill=\"#7ab88a\" opacity=\".15\"/></svg>",
+    "bigSvg": "<svg viewBox=\"0 0 580 300\" fill=\"none\" width=\"100%\"><rect x=\"140\" y=\"60\" width=\"300\" height=\"200\" rx=\"5\" stroke=\"#5a9a6a\" stroke-width=\"0.8\" opacity=\".2\" fill=\"none\"/><path d=\"M190 60 L190 20 Q290 -8 390 20 L390 60\" stroke=\"#5a9a6a\" stroke-width=\"0.8\" opacity=\".2\" fill=\"none\"/></svg>"
+  },
+  {
+    "id": "4",
+    "name": "Smartphone",
+    "category": "Elettronica",
+    "status": "avail",
+    "statusLabel": "Disponibile",
+    "bg": "linear-gradient(155deg,#f8ecea,#f0dcd8)",
+    "accentBg": "rgba(192,100,90,.05)",
+    "desc": "Smartphone in ottimo stato, schermo senza graffi. Batteria all'88%. In dotazione: caricatore originale, custodia in silicone.",
+    "specs": [
+      [
+        "Schermo",
+        "Nessun graffio"
+      ],
+      [
+        "Batteria",
+        "88% capacità"
+      ],
+      [
+        "Incluso",
+        "Caricatore + custodia"
+      ],
+      [
+        "Condizioni",
+        "Ottime"
+      ]
+    ],
+    "tags": [
+      "Con caricatore",
+      "Batteria 88%",
+      "Senza graffi"
+    ],
+    "thumbSvg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" width=\"60\"><rect x=\"28\" y=\"12\" width=\"44\" height=\"74\" rx=\"8\" stroke=\"#c07070\" stroke-width=\"1.1\" fill=\"none\"/><rect x=\"34\" y=\"20\" width=\"32\" height=\"50\" rx=\"3\" stroke=\"#d09090\" stroke-width=\"0.8\" opacity=\".5\" fill=\"none\"/><circle cx=\"50\" cy=\"79\" r=\"5\" stroke=\"#c07070\" stroke-width=\"1\" fill=\"none\"/><rect x=\"40\" y=\"8\" width=\"20\" height=\"6\" rx=\"3\" stroke=\"#c07070\" stroke-width=\"0.8\" fill=\"none\"/></svg>",
+    "heroSvg": "<svg viewBox=\"0 0 280 240\" fill=\"none\" width=\"240\"><rect x=\"80\" y=\"24\" width=\"120\" height=\"192\" rx=\"14\" stroke=\"#c07070\" stroke-width=\"1.1\" fill=\"none\"/><rect x=\"94\" y=\"38\" width=\"92\" height=\"130\" rx=\"5\" stroke=\"#d09090\" stroke-width=\"0.8\" opacity=\".5\" fill=\"none\"/><circle cx=\"140\" cy=\"192\" r=\"10\" stroke=\"#c07070\" stroke-width=\"1.1\" fill=\"none\"/><rect x=\"116\" y=\"17\" width=\"48\" height=\"9\" rx=\"4.5\" stroke=\"#c07070\" stroke-width=\"0.9\" fill=\"none\"/></svg>",
+    "bigSvg": "<svg viewBox=\"0 0 580 300\" fill=\"none\" width=\"100%\"><rect x=\"220\" y=\"20\" width=\"140\" height=\"260\" rx=\"18\" stroke=\"#c07070\" stroke-width=\"0.8\" opacity=\".2\" fill=\"none\"/><rect x=\"236\" y=\"38\" width=\"108\" height=\"200\" rx=\"7\" stroke=\"#d09090\" stroke-width=\"0.6\" opacity=\".15\" fill=\"none\"/></svg>"
+  },
+  {
+    "id": "5",
+    "name": "T-Shirt Prisma",
+    "category": "Abbigliamento",
+    "status": "rsvd",
+    "statusLabel": "Riservata",
+    "bg": "linear-gradient(155deg,#f5f0e4,#ece2cc)",
+    "accentBg": "rgba(184,148,64,.05)",
+    "desc": "T-shirt con stampa prisma geometrica. Cotone pesante, taglio oversize. Al momento riservata — torna disponibile se salta.",
+    "specs": [
+      [
+        "Taglia",
+        "L / oversize"
+      ],
+      [
+        "Materiale",
+        "Cotone 240g/m²"
+      ],
+      [
+        "Colore",
+        "Ecru / stampa ocra"
+      ],
+      [
+        "Condizioni",
+        "Quasi nuova"
+      ]
+    ],
+    "tags": [
+      "Taglia L",
+      "Oversize",
+      "Cotone pesante"
+    ],
+    "thumbSvg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" width=\"76\"><rect x=\"26\" y=\"18\" width=\"48\" height=\"62\" rx=\"3\" stroke=\"#8a7040\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M26 18 Q50 10 74 18\" stroke=\"#8a7040\" stroke-width=\"1.1\" fill=\"none\"/><polygon points=\"50,30 72,72 28,72\" stroke=\"#8a7040\" stroke-width=\"1\" fill=\"rgba(138,112,64,.07)\"/><line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"72\" stroke=\"#c0a060\" stroke-width=\"0.6\" stroke-dasharray=\"4 3\" opacity=\".5\"/></svg>",
+    "heroSvg": "<svg viewBox=\"0 0 280 240\" fill=\"none\" width=\"280\"><rect x=\"60\" y=\"32\" width=\"160\" height=\"176\" rx=\"5\" stroke=\"#8a7040\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M60 32 Q140 14 220 32\" stroke=\"#8a7040\" stroke-width=\"1.1\" fill=\"none\"/><polygon points=\"140,64 208,180 72,180\" stroke=\"#8a7040\" stroke-width=\"1.1\" fill=\"rgba(138,112,64,.06)\"/><line x1=\"140\" y1=\"64\" x2=\"140\" y2=\"180\" stroke=\"#c0a060\" stroke-width=\"0.7\" stroke-dasharray=\"6 4\" opacity=\".4\"/></svg>",
+    "bigSvg": "<svg viewBox=\"0 0 580 300\" fill=\"none\" width=\"100%\"><polygon points=\"290,20 520,280 60,280\" stroke=\"#8a7040\" stroke-width=\"0.8\" opacity=\".2\" fill=\"none\"/><line x1=\"290\" y1=\"20\" x2=\"290\" y2=\"280\" stroke=\"#c0a060\" stroke-width=\"0.6\" opacity=\".15\" stroke-dasharray=\"10 6\"/></svg>"
+  },
+  {
+    "id": "6",
+    "name": "Thermos 500ml",
+    "category": "Casa & Cucina",
+    "status": "avail",
+    "statusLabel": "Disponibile",
+    "bg": "linear-gradient(155deg,#ece8f8,#ddd4f0)",
+    "accentBg": "rgba(112,96,196,.05)",
+    "desc": "Thermos da 500ml, doppia parete sottovuoto. Mantiene il calore 12 ore, il freddo 24 ore. Mai aperto, ancora in scatola originale.",
+    "specs": [
+      [
+        "Capacità",
+        "500 ml"
+      ],
+      [
+        "Isolamento",
+        "12h caldo / 24h freddo"
+      ],
+      [
+        "Materiale",
+        "Acciaio inox 18/8"
+      ],
+      [
+        "Condizioni",
+        "Nuovo in scatola"
+      ]
+    ],
+    "tags": [
+      "500ml",
+      "Nuovo",
+      "In scatola"
+    ],
+    "thumbSvg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" width=\"60\"><ellipse cx=\"50\" cy=\"50\" rx=\"18\" ry=\"26\" stroke=\"#7060c0\" stroke-width=\"1.1\" fill=\"none\"/><ellipse cx=\"50\" cy=\"50\" rx=\"8\" ry=\"13\" stroke=\"#9080d8\" stroke-width=\"0.8\" opacity=\".5\" fill=\"none\"/><line x1=\"50\" y1=\"76\" x2=\"50\" y2=\"87\" stroke=\"#7060c0\" stroke-width=\"1.1\"/><ellipse cx=\"50\" cy=\"90\" rx=\"11\" ry=\"3.5\" stroke=\"#9080d8\" stroke-width=\"0.8\" opacity=\".5\" fill=\"none\"/></svg>",
+    "heroSvg": "<svg viewBox=\"0 0 280 240\" fill=\"none\" width=\"240\"><ellipse cx=\"140\" cy=\"106\" rx=\"48\" ry=\"70\" stroke=\"#7060c0\" stroke-width=\"1.1\" fill=\"none\"/><ellipse cx=\"140\" cy=\"106\" rx=\"22\" ry=\"34\" stroke=\"#9080d8\" stroke-width=\"0.8\" opacity=\".5\" fill=\"none\"/><path d=\"M92 138 Q140 164 188 138\" stroke=\"#7060c0\" stroke-width=\"1\" fill=\"none\" opacity=\".6\"/><line x1=\"140\" y1=\"176\" x2=\"140\" y2=\"200\" stroke=\"#7060c0\" stroke-width=\"1.1\"/><ellipse cx=\"140\" cy=\"204\" rx=\"28\" ry=\"7\" stroke=\"#9080d8\" stroke-width=\"0.9\" opacity=\".5\" fill=\"none\"/></svg>",
+    "bigSvg": "<svg viewBox=\"0 0 580 300\" fill=\"none\" width=\"100%\"><ellipse cx=\"290\" cy=\"148\" rx=\"110\" ry=\"148\" stroke=\"#7060c0\" stroke-width=\"0.8\" opacity=\".15\" fill=\"none\"/><ellipse cx=\"290\" cy=\"148\" rx=\"52\" ry=\"74\" stroke=\"#9080d8\" stroke-width=\"0.6\" opacity=\".12\" fill=\"none\"/></svg>"
+  }
+]

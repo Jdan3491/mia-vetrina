@@ -52,7 +52,7 @@
         }
 
         .thumb {
-            aspect-ratio: 2/3;
+            aspect-ratio: 1/1;
             position: relative;
             overflow: hidden;
             cursor: pointer;
@@ -383,6 +383,13 @@
     </div>
 </div>
 
+<!-- ADMIN BUTTON -->
+<a href="/admin.html" aria-label="Admin" style="position: fixed; top: 22px; right: 22px; z-index: 300; width: 44px; height: 44px; background: rgba(247,245,240,.92); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); text-decoration: none; box-shadow: 0 4px 20px rgba(0,0,0,.08); transition: box-shadow .2s, background .3s;">
+    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 11c1.657 0 3-1.343 3-3S13.657 5 12 5 9 6.343 9 8s1.343 3 3 3zm0 2c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</a>
+
 <!-- BACK -->
 <button class="back-btn" id="back-btn" onclick="closeDetail()" aria-label="Indietro">
     <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
@@ -407,7 +414,7 @@ const grid = document.getElementById('grid');
 
 async function loadProducts() {
     try {
-        const res = await fetch('/api/products');
+        const res = await fetch('./products.json');
         items = await res.json();
         renderGrid();
     } catch(e) {
@@ -422,18 +429,19 @@ function renderGrid() {
         const el = document.createElement('div');
         el.className = 'thumb';
         
-        let visualHtml = item.imageUrl 
-            ? `<img src="${item.imageUrl}" style="width:100%; height:100%; object-fit:cover;">`
+        let visualFallback = item.imageUrl ? item.imageUrl : null;
+        let firstImageUrl = (item.imageUrls && item.imageUrls.length > 0) ? item.imageUrls[0] : visualFallback;
+
+        let visualHtml = firstImageUrl 
+            ? `<img src="${firstImageUrl}" style="width:100%; height:100%; object-fit:cover;">`
             : item.thumbSvg || '';
 
+        // "Migliora grafica tipo profile social ma senza info"
+        // Show only the image, removing text overlays and status from the grid view for a clean look
         el.innerHTML = `
-            <div class="thumb-bg" style="background:${item.bg}">${visualHtml}</div>
-            <span class="thumb-status ${sc.cls}">${item.statusLabel}</span>
-            <div class="thumb-overlay">
-                <div class="thumb-label">
-                    <p class="thumb-name">${item.name}</p>
-                    <p class="thumb-cat">${item.category}</p>
-                </div>
+            <div class="thumb-bg" style="background:${firstImageUrl ? '#eae8e0' : item.bg}">${visualHtml}</div>
+            <div class="thumb-overlay" style="align-items: center; justify-content: center;">
+                <!-- Just a dark hover effect overlay, no text -->
             </div>
         `;
         el.addEventListener('click', () => openDetail(i));
@@ -447,13 +455,22 @@ function openDetail(i) {
     const item = items[i];
     const sc = sCfg[item.status] || sCfg['avail'];
 
-    let heroVisual = item.imageUrl 
-        ? `<img src="${item.imageUrl}" style="width:100%; max-width:300px; height:auto; border-radius:12px;">` 
+    let visualFallback = item.imageUrl ? item.imageUrl : null;
+    let heroUrl = (item.imageUrls && item.imageUrls.length > 0) ? item.imageUrls[0] : visualFallback;
+
+    let heroVisual = heroUrl 
+        ? `<img src="${heroUrl}" style="width:100%; max-width:300px; height:auto; border-radius:12px;">` 
         : item.heroSvg || '';
         
-    let bandVisual = item.imageUrl 
-        ? `<img src="${item.imageUrl}" style="width:100%; max-width:580px; height:auto; border-radius:18px; object-fit:cover;">` 
-        : item.bigSvg || '';
+    let bandHtml = '';
+    if (item.imageUrls && item.imageUrls.length > 1) {
+        let extraImages = item.imageUrls.slice(1).map(url => `<img src="${url}" style="width:100%; max-width:580px; height:auto; border-radius:18px; object-fit:cover; margin-bottom: 24px;">`).join('');
+        bandHtml = `<div style="display:flex; flex-direction:column; align-items:center; width:100%; gap:24px; padding: 0 28px;">${extraImages}</div>`;
+    } else if (heroUrl) {
+        bandHtml = `<img src="${heroUrl}" style="width:100%; max-width:580px; height:auto; border-radius:18px; object-fit:cover;">`;
+    } else {
+        bandHtml = item.bigSvg || '';
+    }
 
     let specsHtml = (item.specs && item.specs.length > 0) 
         ? item.specs.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('') 
@@ -483,7 +500,7 @@ function openDetail(i) {
         </div>
 
         <div class="d-content">
-            <div class="d-band" style="background:${item.accentBg}">${bandVisual}</div>
+            <div class="d-band" style="background:${item.accentBg}; flex-direction: column;">${bandHtml}</div>
 
             <div class="d-section">
                 <p class="d-eyebrow">Descrizione</p>
